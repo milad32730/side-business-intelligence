@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore 20 laptop-based side business opportunities and plan your path to €500 per month.">
+<title>Side Business Intelligence | €500 Roadmap</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#0b1222;
+  --panel:#17233b;
+  --panel2:#202e49;
+  --line:#394b6c;
+  --text:#edf2ff;
+  --muted:#aebbd4;
+  --accent:#a99bf7;
+  --blue:#638ef5;
+  --green:#73d8ad;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {color:#a9c5ff}
+a:hover {color:white}
+.container {max-width:1240px;margin:auto;padding:24px}
+.hero {
+  padding:35px;
+  border-radius:22px;
+  background:linear-gradient(115deg,#152c57,#504579);
+  border:1px solid #5b5688;
+}
+.eyebrow {letter-spacing:2px;font-size:12px;color:#d4d8ff}
+h1 {font-size:clamp(27px,4vw,42px);margin:12px 0}
+h2 {margin:0 0 15px;font-size:21px}
+h3 {margin:8px 0;font-size:18px}
+p {margin:8px 0}
+.muted {color:var(--muted)}
+.small {font-size:12px}
+.stats,.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+.panel,.card,.stat {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+}
+.stat strong {display:block;font-size:30px;color:white}
+.section {margin-top:24px}
+.controls {display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+button {
+  background:var(--panel2);
+  border:1px solid #586b90;
+  color:var(--text);
+  border-radius:9px;
+  padding:10px 14px;
+}
+button:hover {border-color:var(--accent)}
+button.active,button[aria-pressed="true"] {
+  background:#344e8c;
+  border-color:#9baef5;
+}
+input,select {
+  width:100%;
+  background:#101c31;
+  border:1px solid #566a8d;
+  border-radius:9px;
+  color:white;
+  padding:12px;
+  margin:5px 0 12px;
+}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+.card {display:flex;flex-direction:column;gap:8px}
+.card p {margin:0}
+.tag {
+  display:inline-block;
+  width:fit-content;
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#334369;
+  color:#dce4ff;
+}
+.price {font-size:24px;font-weight:750;color:var(--green)}
+.links {margin-top:auto;padding-top:10px}
+.links a {display:inline-block;margin:0 12px 6px 0}
+.save {margin-top:8px}
+.two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.result {
+  padding:16px;
+  border-radius:10px;
+  background:#263c60;
+  border:1px solid #5972a0;
+  margin-top:10px;
+}
+.list-item {
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.steps {padding-left:23px}
+.steps li {margin-bottom:12px}
+footer {padding:30px 0;color:var(--muted);font-size:13px}
+@media(max-width:850px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two {grid-template-columns:1fr}
+}
+@media(max-width:550px) {
+  .container {padding:12px}
+  .hero {padding:22px}
+  .stats,.grid {grid-template-columns:1fr}
+}
+@media print {
+  :root {color-scheme:light}
+  body {background:white;color:#111}
+  .hero,.panel,.card,.stat {background:white;color:#111;border-color:#bbb}
+  .hero {background:#e9edfa}
+  .stat strong,h1,h2,h3 {color:#111}
+  .muted,.small,footer {color:#444}
+  .controls,.save,#search {display:none}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .card {break-inside:avoid}
+  a {color:#173e80}
+  .price {color:#176344}
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header class="hero">
+  <div class="eyebrow">SIDE BUSINESS INTELLIGENCE · 2026</div>
+  <h1>Your €500/month roadmap</h1>
+  <p>20 laptop-based opportunities · 4 strategies · Zero-subscription-first approach</p>
+  <p class="small">Explore, compare, save your favourites and estimate the sales needed to reach your goal.</p>
+</header>
+
+<section class="stats" aria-label="Dashboard statistics">
+  <div class="stat">
+    <span class="muted">Monthly gross target</span>
+    <strong>€500</strong>
+  </div>
+  <div class="stat">
+    <span class="muted">Business opportunities</span>
+    <strong>20</strong>
+  </div>
+  <div class="stat">
+    <span class="muted">Your shortlist</span>
+    <strong id="savedCount">0</strong>
+  </div>
+</section>
+
+<section class="section panel">
+  <h2>Explore business opportunities</h2>
+  <nav class="controls" id="filters" aria-label="Business categories"></nav>
+
+  <label for="search">Search businesses or platforms</label>
+  <input id="search" type="search" placeholder="Try Excel, AI, Gumroad, Fiverr...">
+
+  <p id="resultCount" class="muted small" aria-live="polite"></p>
+</section>
+
+<section class="section">
+  <div id="cards" class="grid"></div>
+</section>
+
+<section class="section two">
+
+  <div class="panel">
+    <h2>€500 earnings calculator</h2>
+
+    <label for="price">Price per sale or project (€)</label>
+    <input id="price" type="number" min="1" max="100000" value="125">
+
+    <label for="fee">Estimated platform fee (%)</label>
+    <input id="fee" type="number" min="0" max="95" value="10">
+
+    <label for="target">Monthly target (€)</label>
+    <input id="target" type="number" min="1" max="1000000" value="500">
+
+    <div class="result" id="calculatorResult" aria-live="polite"></div>
+
+    <p class="muted small">
+      This calculator subtracts only the entered percentage fee.
+      It does not account for fixed transaction fees, taxes,
+      social contributions, refunds or other expenses.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>My business shortlist</h2>
+    <p class="muted small">
+      Save your favourite ideas. Your selection stays in this browser.
+    </p>
+    <div id="shortlist" aria-live="polite"></div>
+    <button id="clearSaved" type="button">Clear shortlist</button>
+  </div>
+
+</section>
+
+<section class="section panel">
+  <h2>My recommended starting strategy</h2>
+  <p>
+    Based on your experience with tactical planning, reporting,
+    Excel, Power BI and process improvement, these are the
+    three opportunities I would investigate first.
+  </p>
+  <ol class="steps">
+    <li>
+      <strong>Excel and Power BI services:</strong>
+      Build practical inventory, purchasing and operational dashboards
+      for small businesses.
+    </li>
+    <li>
+      <strong>AI workflow automation:</strong>
+      Help businesses reduce repetitive administration and reporting.
+    </li>
+    <li>
+      <strong>Digital planning templates:</strong>
+      Create reusable spreadsheets and sell them through digital stores.
+    </li>
+  </ol>
+</section>
+
+<section class="section panel">
+  <h2>Your first 30 days</h2>
+  <ol class="steps">
+    <li>
+      <strong>Days 1–7:</strong>
+      Choose one opportunity. Create a demonstration using fictional data.
+    </li>
+    <li>
+      <strong>Days 8–14:</strong>
+      Set up a portfolio and contact 20 relevant potential customers.
+    </li>
+    <li>
+      <strong>Days 15–21:</strong>
+      Offer a clearly scoped paid pilot to a suitable customer.
+    </li>
+    <li>
+      <strong>Days 22–30:</strong>
+      Deliver the work, collect feedback and improve your offer.
+    </li>
+  </ol>
+</section>
+
+<section class="section panel">
+  <h2>Important considerations</h2>
+  <ul>
+    <li>All prices are illustrative and not verified market averages.</li>
+    <li>Freelance marketplaces can charge commissions or proposal fees.</li>
+    <li>Some AI evaluation platforms have limited or irregular work availability.</li>
+    <li>Digital products require marketing and are not automatically passive income.</li>
+    <li>Check applicable Belgian registration, tax and social contribution requirements.</li>
+    <li>Keep any side business separate from your employer's data, tools and intellectual property.</li>
+  </ul>
+</section>
+
+<footer>
+  Side Business Intelligence · Personal opportunity research dashboard<br>
+  Revenue examples are planning scenarios, not income guarantees.
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+const groups = {
+  all: "All 20",
+  quick: "A · Quick income",
+  digital: "B · Digital products",
+  ai: "C · AI businesses",
+  low: "D · Low investment"
+};
+
+const platformUrls = {
+  "Fiverr": "https://www.fiverr.com/",
+  "Upwork": "https://www.upwork.com/",
+  "Contra": "https://contra.com/",
+  "LinkedIn": "https://www.linkedin.com/",
+  "Payhip": "https://payhip.com/",
+  "Gumroad": "https://gumroad.com/",
+  "Etsy": "https://www.etsy.com/",
+  "Outlier": "https://outlier.ai/",
+  "TELUS Digital": "https://www.telusdigital.com/",
+  "UserTesting": "https://www.usertesting.com/",
+  "Userlytics": "https://www.userlytics.com/"
+};
+
+const businesses = [
+  {
+    id:1, group:"quick", name:"Excel Cleanup & Formatting",
+    price:100, ease:5, platforms:["Fiverr","Upwork"],
+    description:"Clean, organize and standardize business spreadsheets."
+  },
+  {
+    id:2, group:"quick", name:"Power BI Reporting",
+    price:250, ease:4, platforms:["Upwork","Contra"],
+    description:"Create interactive sales, inventory and operations reports."
+  },
+  {
+    id:3, group:"quick", name:"Virtual Assistance",
+    price:125, ease:4, platforms:["Upwork","Fiverr"],
+    description:"Offer five-hour administrative support packages."
+  },
+  {
+    id:4, group:"quick", name:"Presentation Redesign",
+    price:100, ease:4, platforms:["Fiverr","Contra"],
+    description:"Improve business presentations and slide layouts."
+  },
+  {
+    id:5, group:"quick", name:"CV & LinkedIn Editing",
+    price:75, ease:3, platforms:["Fiverr","LinkedIn"],
+    description:"Improve resumes and professional profiles."
+  },
+
+  {
+    id:6, group:"digital", name:"Excel Inventory Templates",
+    price:25, ease:3, platforms:["Payhip","Gumroad"],
+    description:"Sell reusable stock and reorder management templates."
+  },
+  {
+    id:7, group:"digital", name:"Budget Spreadsheet Bundles",
+    price:15, ease:3, platforms:["Payhip","Gumroad"],
+    description:"Create budgeting and personal finance spreadsheets."
+  },
+  {
+    id:8, group:"digital", name:"Notion Productivity Templates",
+    price:20, ease:3, platforms:["Gumroad","Payhip"],
+    description:"Create original productivity and project tracking systems."
+  },
+  {
+    id:9, group:"digital", name:"Mini Ebooks & Guides",
+    price:15, ease:3, platforms:["Payhip","Gumroad"],
+    description:"Publish practical guides for specific audiences."
+  },
+  {
+    id:10, group:"digital", name:"Printable Planners",
+    price:10, ease:3, platforms:["Payhip","Etsy"],
+    description:"Sell downloadable planners, schedules and checklists."
+  },
+
+  {
+    id:11, group:"ai", name:"AI Workflow Automation",
+    price:250, ease:5, platforms:["Contra","Fiverr"],
+    description:"Automate reports, alerts and repetitive business tasks."
+  },
+  {
+    id:12, group:"ai", name:"AI Chatbot Setup",
+    price:250, ease:5, platforms:["Fiverr","Upwork"],
+    description:"Build simple customer FAQ assistants with human handoff."
+  },
+  {
+    id:13, group:"ai", name:"AI-Assisted Video Editing",
+    price:100, ease:4, platforms:["Fiverr","Contra"],
+    description:"Create short branded videos using client-approved assets."
+  },
+  {
+    id:14, group:"ai", name:"AI Content Editing",
+    price:75, ease:4, platforms:["Fiverr","Upwork"],
+    description:"Edit, fact-check and improve AI-generated business content."
+  },
+  {
+    id:15, group:"ai", name:"AI Data Evaluation",
+    price:100, ease:3, platforms:["Outlier","TELUS Digital"],
+    description:"Complete eligible AI evaluation tasks when work is available."
+  },
+
+  {
+    id:16, group:"low", name:"PDF-to-Excel Conversion",
+    price:50, ease:5, platforms:["Fiverr","Upwork"],
+    description:"Convert documents into clean and validated spreadsheets."
+  },
+  {
+    id:17, group:"low", name:"Online Research Briefs",
+    price:100, ease:4, platforms:["Contra","Fiverr"],
+    description:"Prepare sourced supplier, market and competitor summaries."
+  },
+  {
+    id:18, group:"low", name:"Spreadsheet Quality Testing",
+    price:125, ease:4, platforms:["Upwork","Contra"],
+    description:"Check spreadsheet formulas, accuracy and reporting logic."
+  },
+  {
+    id:19, group:"low", name:"Website Usability Testing",
+    price:50, ease:3, platforms:["UserTesting","Userlytics"],
+    description:"Test websites and apps when suitable studies are available."
+  },
+  {
+    id:20, group:"low", name:"Remote Customer Support",
+    price:125, ease:4, platforms:["Upwork","LinkedIn"],
+    description:"Offer limited-hours email and customer support services."
+  }
+];
+
+const storageKey = "side-business-intelligence-saved-v1";
+
+function loadSaved() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    if (!Array.isArray(value)) return new Set();
+    return new Set(
+      value.filter(id =>
+        Number.isInteger(id) &&
+        businesses.some(b => b.id === id)
+      )
+    );
+  } catch {
+    return new Set();
+  }
+}
+
+const saved = loadSaved();
+let activeGroup = "all";
+
+const cardsElement = document.getElementById("cards");
+const filtersElement = document.getElementById("filters");
+const searchElement = document.getElementById("search");
+
+function saveSelection() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...saved]));
+  } catch {
+    // The dashboard still works when browser storage is unavailable.
+  }
+}
+
+function renderFilters() {
+  filtersElement.replaceChildren();
+
+  Object.entries(groups).forEach(([key,label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed",String(activeGroup === key));
+
+    if (activeGroup === key) button.classList.add("active");
+
+    button.addEventListener("click",() => {
+      activeGroup = key;
+      renderFilters();
+      renderCards();
+    });
+
+    filtersElement.append(button);
+  });
+}
+
+function makeText(tag,text,className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function renderCards() {
+  const query = searchElement.value.trim().toLowerCase();
+
+  const visible = businesses.filter(b => {
+    const groupMatches =
+      activeGroup === "all" || b.group === activeGroup;
+
+    const searchable = [
+      b.name,
+      b.description,
+      ...b.platforms
+    ].join(" ").toLowerCase();
+
+    return groupMatches && searchable.includes(query);
+  });
+
+  cardsElement.replaceChildren();
+
+  visible.forEach(b => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.append(
+      makeText("span",groups[b.group],"tag"),
+      makeText("h3",b.name),
+      makeText("p",b.description,"muted"),
+      makeText("div","€" + b.price,"price"),
+      makeText(
+        "p",
+        "Illustrative price per sale/project",
+        "small muted"
+      ),
+      makeText(
+        "p",
+        Math.ceil(500 / b.price) +
+        " sales/projects for €500 gross",
+        "small"
+      ),
+      makeText(
+        "p",
+        "Ease of starting: " + b.ease + "/5",
+        "small muted"
+      )
+    );
+
+    const links = document.createElement("div");
+    links.className = "links";
+
+    b.platforms.forEach(platform => {
+      const a = document.createElement("a");
+      a.href = platformUrls[platform];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = platform;
+      links.append(a);
+    });
+
+    card.append(links);
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "save";
+    saveButton.textContent =
+      saved.has(b.id) ? "★ Saved" : "☆ Save to shortlist";
+
+    saveButton.setAttribute(
+      "aria-pressed",
+      String(saved.has(b.id))
+    );
+
+    saveButton.addEventListener("click",() => {
+      if (saved.has(b.id)) saved.delete(b.id);
+      else saved.add(b.id);
+
+      saveSelection();
+      renderCards();
+      renderShortlist();
+    });
+
+    card.append(saveButton);
+    cardsElement.append(card);
+  });
+
+  document.getElementById("resultCount").textContent =
+    visible.length + " opportunities displayed";
+}
+
+function renderShortlist() {
+  const container = document.getElementById("shortlist");
+  container.replaceChildren();
+
+  document.getElementById("savedCount").textContent = saved.size;
+
+  const selected = businesses.filter(b => saved.has(b.id));
+
+  if (!selected.length) {
+    container.append(
+      makeText("p","No businesses saved yet.","muted")
+    );
+  } else {
+    selected.forEach(b => {
+      const row = document.createElement("div");
+      row.className = "list-item";
+
+      row.append(
+        makeText("strong",b.name),
+        makeText(
+          "p",
+          "€" + b.price + " per project/sale · " +
+          b.platforms.join(", "),
+          "small muted"
+        )
+      );
+
+      container.append(row);
+    });
+  }
+
+  document.getElementById("clearSaved").disabled =
+    saved.size === 0;
+}
+
+function calculate() {
+  const price = Number(document.getElementById("price").value);
+  const fee = Number(document.getElementById("fee").value);
+  const target = Number(document.getElementById("target").value);
+  const result = document.getElementById("calculatorResult");
+
+  if (
+    !Number.isFinite(price) || price <= 0 || price > 100000 ||
+    !Number.isFinite(fee) || fee < 0 || fee > 95 ||
+    !Number.isFinite(target) || target <= 0 || target > 1000000
+  ) {
+    result.textContent =
+      "Enter a valid positive price and target, " +
+      "and a platform fee between 0% and 95%.";
+    return;
+  }
+
+  const amountAfterFee = price * (1 - fee / 100);
+  const quantity = Math.ceil(target / amountAfterFee);
+
+  const currency = value =>
+    new Intl.NumberFormat("en-IE",{
+      style:"currency",
+      currency:"EUR"
+    }).format(value);
+
+  result.textContent =
+    "You need approximately " + quantity +
+    " sales/projects per month. " +
+    "Estimated revenue after the percentage platform fee: " +
+    currency(quantity * amountAfterFee) +
+    ". This is before taxes and other costs.";
+}
+
+searchElement.addEventListener("input",renderCards);
+
+["price","fee","target"].forEach(id => {
+  document.getElementById(id).addEventListener(
+    "input",
+    calculate
+  );
+});
+
+document.getElementById("clearSaved").addEventListener(
+  "click",
+  () => {
+    saved.clear();
+    saveSelection();
+    renderCards();
+    renderShortlist();
+  }
+);
+
+renderFilters();
+renderCards();
+renderShortlist();
+calculate();
+</script>
+</body>
+</html>
